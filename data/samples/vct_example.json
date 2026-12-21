@@ -1,0 +1,20 @@
+[
+  {
+    "__criblEventType": "event",
+    "__ctrlFields": [],
+    "__final": false,
+    "__cloneCount": 0,
+    "_raw": "Dec 31 10:00:00 example-mac example[100]: Example event",
+    "_time": 1798711200,
+    "host": "example-mac",
+    "__source": "/private/var/log/example/example.log",
+    "source": "/private/var/log/example/example.log",
+    "__unresolved_source": "/var/log/example/example.log",
+    "__channel": "/private/var/log/example/example.log",
+    "__isBroken": true,
+    "__raw": "Dec 31 10:00:00 example-mac example[100]: Example event",
+    "cribl_breaker": "fallback",
+    "datatype": "example",
+    "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
+  }
+]

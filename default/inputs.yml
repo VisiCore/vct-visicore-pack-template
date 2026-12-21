@@ -1,0 +1,16 @@
+# Replace the example with your Sources. Ship every Source turned off.
+inputs:
+  vct_in_example:
+    type: file
+    description: Collects new lines from the example log.
+    disabled: true
+    sendToRoutes: true
+    mode: manual
+    interval: 10
+    path: /var/log/example
+    filenames:
+      - "*.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: "'example'"

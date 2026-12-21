@@ -1,0 +1,5 @@
+vct_index_example:
+  lib: custom
+  description: Index for example events.
+  type: string
+  value: "'main'"

@@ -1,0 +1,16 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+description: Sets the index and sourcetype for example events.
+functions:
+  - id: eval
+    description: Sets the index from the Pack variable and defaults sourcetype to datatype.
+    filter: "true"
+    disabled: false
+    conf:
+      add:
+        - name: index
+          value: C.vars.vct_index_example
+        - name: sourcetype
+          value: sourcetype || datatype
