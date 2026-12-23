@@ -3,6 +3,10 @@
 > This is a template. Select **Use this template**, rename `example`
 > everywhere, replace the text in each section, and delete this note. The
 > rules behind it are in the [VisiCore Cribl pack skill][skill].
+>
+> - In `package.json`, list every `useCase` that applies: `reduction`,
+>   `routing`, `filtering`, `enrichment`, or `aggregation`.
+> - Put a heading or text between two tables. Cribl shows them joined otherwise.
 
 ## About this Pack
 
@@ -20,7 +24,7 @@ Say what the Pack does, who it helps, and which product it collects from.
 
 Cribl can lose the Pack's events while your Destination is down. To keep them,
 turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
-**Always On**.
+**Always On**. For a Cribl HTTP Destination, also turn off **Load balancing**.
 
 Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
 name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
