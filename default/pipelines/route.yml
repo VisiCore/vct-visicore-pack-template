@@ -10,7 +10,7 @@ routes:
     description: Example events
     enableOutputExpression: false
     targetContext: group
-    filter: "datatype=='example'"
+    filter: datatype==C.vars.vct_datatype_example
     clones: []
     output: __group
   - id: default

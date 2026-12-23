@@ -2,15 +2,15 @@ output: default
 streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
-description: Sets the index and sourcetype for example events.
+description: Handles example events.
 functions:
   - id: eval
-    description: Sets the index from the Pack variable and defaults sourcetype to datatype.
-    filter: "true"
+    description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
+    filter: C.vars.vct_enable_splunk_fields
     disabled: false
     conf:
       add:
+        - name: sourcetype
+          value: datatype
         - name: index
           value: C.vars.vct_index_example
-        - name: sourcetype
-          value: sourcetype || datatype

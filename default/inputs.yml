@@ -13,4 +13,4 @@ inputs:
     tailOnly: true
     metadata:
       - name: datatype
-        value: "'example'"
+        value: C.vars.vct_datatype_example

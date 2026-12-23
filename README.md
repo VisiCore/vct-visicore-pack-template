@@ -16,14 +16,18 @@ Say what the Pack does, who it helps, and which product it collects from.
 
 1. In Cribl, open **Processing > Packs** and add the Pack.
 2. Open the Pack's **Sources** and turn on the ones you need.
-3. Optional: change the index under **Knowledge > Variables**.
-4. Commit and deploy, then check the events in **Live Data**.
+3. Commit and deploy, then check the events in **Live Data**.
 
-Every Source sets `datatype`. Each Route and Pipeline is named `vct_` plus the
-`datatype` it handles. The Pipeline sets:
+Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
+name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
+follows.
 
-- `index`: the `vct_index_example` variable, `main` by default.
-- `sourcetype`: kept if it is already set, otherwise copied from `datatype`.
+### If you use Splunk
+
+Splunk stores events in an `index` and labels them with a `sourcetype`. The
+Pack leaves both out by default. To add them, set `vct_enable_splunk_fields` to
+`true`. The `sourcetype` is then the same as the `datatype`. The index is
+`main` by default; change it with `vct_index_example`.
 
 ## Sample events
 
@@ -32,13 +36,18 @@ are replaced with example values.
 
 ## Upgrades
 
-Export your copy before you upgrade, and note your changes.
+See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
 
 ## Release Notes
 
 ### Version 0.1.0 - 2026-12-21
 
 - Initial release
+
+## Authors
+
+- Your Name - <you@visicoretech.com>
+- VisiCore Tech - <CriblPacks@VisiCoreTech.com>
 
 ## Contributing to the Pack
 
@@ -49,3 +58,4 @@ Open an issue or a pull request in this repository.
 This Pack uses the following license: [Apache 2.0](LICENSE).
 
 [skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
+[upgrade]: https://docs.cribl.io/edge/packs/#upgrading
