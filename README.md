@@ -1,2 +1,70 @@
-# vct-visicore-pack-template
-Starting point for VisiCore Cribl Stream and Edge packs: pack layout, README, license, and pull request checks.
+# VisiCore - Example
+
+> This is a template. Select **Use this template**, rename `example`
+> everywhere, replace the text in each section, and delete this note. The
+> rules behind it are in the [VisiCore Cribl pack skill][skill].
+>
+> - In `package.json`, list every `useCase` that applies: `reduction`,
+>   `routing`, `filtering`, `enrichment`, or `aggregation`.
+> - Put a heading or text between two tables. Cribl shows them joined otherwise.
+
+## About this Pack
+
+Say what the Pack does, who it helps, and which product it collects from.
+
+| Source | Collects |
+| --- | --- |
+| `vct_in_example` | New lines from `/var/log/example/*.log` |
+
+## Deployment
+
+1. In Cribl, open **Processing > Packs** and add the Pack.
+2. Open the Pack's **Sources** and turn on the ones you need.
+3. Commit and deploy, then check the events in **Live Data**.
+
+Cribl can lose the Pack's events while your Destination is down. To keep them,
+turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
+**Always On**. For a Cribl HTTP Destination, also turn off **Load balancing**.
+
+Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
+name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
+follows.
+
+### If you use Splunk
+
+Splunk stores events in an `index` and labels them with a `sourcetype`. The
+Pack leaves both out by default. To add them, set `vct_enable_splunk_fields` to
+`true`. The `sourcetype` is then the same as the `datatype`. The index is
+`main` by default; change it with `vct_index_example`.
+
+## Sample events
+
+Events are captured before any Pipeline. Only personal and machine details
+are replaced with example values.
+
+## Upgrades
+
+See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
+
+## Release Notes
+
+### Version 0.1.0 - 2026-12-21
+
+- Initial release
+
+## Authors
+
+- Your Name - <you@visicoretech.com>
+- VisiCore Tech - <CriblPacks@VisiCoreTech.com>
+
+## Contributing to the Pack
+
+Open an issue or a pull request in this repository.
+
+## License
+
+This Pack uses the following license: [Apache 2.0](LICENSE).
+
+[queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
+[skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
+[upgrade]: https://docs.cribl.io/edge/packs/#upgrading

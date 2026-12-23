@@ -1,0 +1,26 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: vct_example
+    name: vct_example
+    final: true
+    disabled: false
+    pipeline: vct_example
+    description: Example events
+    enableOutputExpression: false
+    targetContext: group
+    filter: datatype==C.vars.vct_datatype_example
+    clones: []
+    output: __group
+  - id: default
+    name: Default
+    final: true
+    disabled: false
+    pipeline: passthru
+    description: Events that no other Route matches
+    enableOutputExpression: false
+    targetContext: group
+    filter: "true"
+    clones: []
+    output: __group

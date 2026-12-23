@@ -1,0 +1,14 @@
+{
+  "name": "vct-visicore-edge-example-io",
+  "version": "0.1.0",
+  "minLogStreamVersion": "4.18.0",
+  "author": "Your Name - VisiCore Tech",
+  "description": "One or two sentences that say what the Pack does.",
+  "displayName": "VisiCore - Example",
+  "tags": {
+    "streamtags": ["vct"],
+    "dataType": ["logs"],
+    "useCase": ["routing"]
+  },
+  "exports": []
+}

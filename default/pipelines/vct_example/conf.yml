@@ -1,0 +1,16 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+description: Handles example events.
+functions:
+  - id: eval
+    description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
+    filter: C.vars.vct_enable_splunk_fields
+    disabled: false
+    conf:
+      add:
+        - name: sourcetype
+          value: datatype
+        - name: index
+          value: C.vars.vct_index_example
