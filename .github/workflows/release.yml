@@ -1,0 +1,38 @@
+name: Release
+
+# Publishes the version in package.json when it reaches main. Does nothing if that release exists.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # The template itself has nothing to release.
+    if: github.event.repository.name != 'vct-visicore-pack-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PACK: ${{ github.event.repository.name }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Read the version
+        run: echo "TAG=v$(jq -er .version package.json)" >> "$GITHUB_ENV"
+
+      - name: Build the pack file
+        run: tar -czf "$PACK.crbl" data default package.json README.md LICENSE
+
+      - name: Publish the release
+        run: gh release view "$TAG" || gh release create "$TAG" "$PACK.crbl" --target main --generate-notes
