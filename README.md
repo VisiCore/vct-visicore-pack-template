@@ -24,7 +24,7 @@ Say what the Pack does, who it helps, and which product it collects from.
 
 Cribl can lose the Pack's events while your Destination is down. To keep them,
 turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
-**Always On**. For a Cribl HTTP Destination, also turn off **Load balancing**.
+**Always On**.
 
 Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
 name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
