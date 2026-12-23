@@ -7,7 +7,8 @@
   "displayName": "VisiCore - Example",
   "tags": {
     "streamtags": ["vct"],
-    "dataType": ["logs"]
+    "dataType": ["logs"],
+    "useCase": ["routing"]
   },
   "exports": []
 }
