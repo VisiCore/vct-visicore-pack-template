@@ -18,6 +18,10 @@ Say what the Pack does, who it helps, and which product it collects from.
 2. Open the Pack's **Sources** and turn on the ones you need.
 3. Commit and deploy, then check the events in **Live Data**.
 
+Cribl can lose the Pack's events while your Destination is down. To keep them,
+turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
+**Always On**.
+
 Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
 name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
 follows.
@@ -57,5 +61,6 @@ Open an issue or a pull request in this repository.
 
 This Pack uses the following license: [Apache 2.0](LICENSE).
 
+[queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
 [skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
 [upgrade]: https://docs.cribl.io/edge/packs/#upgrading
