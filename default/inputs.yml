@@ -7,8 +7,7 @@ inputs:
     sendToRoutes: true
     mode: manual
     interval: 10
-    # Without the environment variable, Cribl reads /var/log/example.
-    path: $CRIBL_LOG_ROOT/var/log/example
+    path: /var/log/example
     filenames:
       - "*.log"
     tailOnly: true

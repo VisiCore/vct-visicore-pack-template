@@ -4,6 +4,8 @@
 > everywhere, replace the text in each section, and delete this note. The
 > rules behind it are in the [VisiCore Cribl pack skill][skill].
 >
+> - Set up your Sources and Collectors by the [norms in Cribl's own
+>   Packs][norms].
 > - Write for a Cribl admin: only what is special about this Pack.
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
@@ -64,6 +66,7 @@ Open an issue or a pull request in the [Pack's repository][repository].
 
 This Pack uses the following license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
+[norms]: https://github.com/VisiCore/vct-cribl-pack-validator/blob/main/skills/cribl/references/pack-norms.md
 [repository]: https://github.com/VisiCore/vct-visicore-edge-example-io
 [skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
 [upgrade]: https://docs.cribl.io/edge/packs/#upgrading
