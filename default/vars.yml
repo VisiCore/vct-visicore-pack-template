@@ -2,7 +2,7 @@ vct_datatype_example:
   lib: custom
   description: The datatype of the example events. Change it to any name you like.
   type: string
-  value: "'example'"
+  value: "'example:logs'"
 vct_enable_splunk_fields:
   lib: custom
   description: For Splunk only. Set to true to add sourcetype (copied from datatype) and index.

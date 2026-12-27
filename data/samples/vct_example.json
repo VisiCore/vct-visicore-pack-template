@@ -14,7 +14,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:00:00 example-mac example[100]: Example event 1",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -32,7 +32,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:01:00 example-mac example[100]: Example event 2",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -50,7 +50,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:02:00 example-mac example[100]: Example event 3",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -68,7 +68,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:03:00 example-mac example[100]: Example event 4",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -86,7 +86,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:04:00 example-mac example[100]: Example event 5",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -104,7 +104,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:05:00 example-mac example[100]: Example event 6",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -122,7 +122,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:06:00 example-mac example[100]: Example event 7",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -140,7 +140,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:07:00 example-mac example[100]: Example event 8",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -158,7 +158,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:08:00 example-mac example[100]: Example event 9",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -176,7 +176,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:09:00 example-mac example[100]: Example event 10",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -194,7 +194,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:10:00 example-mac example[100]: Example event 11",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -212,7 +212,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:11:00 example-mac example[100]: Example event 12",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -230,7 +230,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:12:00 example-mac example[100]: Example event 13",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -248,7 +248,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:13:00 example-mac example[100]: Example event 14",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -266,7 +266,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:14:00 example-mac example[100]: Example event 15",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -284,7 +284,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:15:00 example-mac example[100]: Example event 16",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -302,7 +302,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:16:00 example-mac example[100]: Example event 17",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -320,7 +320,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:17:00 example-mac example[100]: Example event 18",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -338,7 +338,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:18:00 example-mac example[100]: Example event 19",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   },
   {
@@ -356,7 +356,7 @@
     "__isBroken": true,
     "__raw": "Dec 31 10:19:00 example-mac example[100]: Example event 20",
     "cribl_breaker": "fallback",
-    "datatype": "example",
+    "datatype": "example:logs",
     "__inputId": "file:vct-visicore-edge-example-io.vct_in_example"
   }
 ]

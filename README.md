@@ -33,7 +33,7 @@ These variables are optional:
 
 | Variable | Default | Used for |
 | --- | --- | --- |
-| `vct_datatype_example` | `example` | The `datatype`, which the Pack's Route follows |
+| `vct_datatype_example` | `example:logs` | The `datatype`, which the Pack's Route follows |
 | `vct_enable_splunk_fields` | `false` | Adds `index`, and a `sourcetype` that equals the `datatype` |
 | `vct_index_example` | `main` | The Splunk index |
 
