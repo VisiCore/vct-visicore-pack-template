@@ -28,13 +28,21 @@ The oldest Cribl version that works is `minLogStreamVersion` in `package.json`.
 2. Open the Pack's **Sources** and turn on the ones you need.
 3. Commit and deploy, then check the events in **Live Data**.
 
-The Pack includes Sources but no Destination. Its events go to your Fleet's
-Routes, so one of those must send them to your Destination. Don't also select
-the Pack as a Pipeline in a Fleet Route: its events would be processed twice.
+### Send the events to your Destination
 
-Cribl can lose the Pack's events while your Destination is down. To keep them,
-turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
-**Always On**.
+1. In your Fleet, open **More > Data Routes** and select **Add Route**.
+2. Set these fields, then drag the Route above the `default` Route:
+
+   | Field | Value |
+   | --- | --- |
+   | Filter | `__srcPack=='vct-visicore-edge-example-io'` |
+   | Pipeline | `passthru` |
+   | Destination | Yours |
+
+3. In the Destination, turn on a [persistent queue][queue] and set its **Mode** to
+   **Always On**. It keeps the events while the Destination is down.
+
+### Use your own datatype
 
 Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
 name, change `vct_datatype_example` under **Knowledge > Variables**. The Route
@@ -61,6 +69,7 @@ See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
 ### Version 0.1.0 - 2026-12-21
 
 - Initial release
+- One line for each main function of the Pack
 
 ## Authors
 
