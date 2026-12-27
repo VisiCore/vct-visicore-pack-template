@@ -7,6 +7,10 @@
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
 > - Put a heading or text between two tables. Cribl shows them joined otherwise.
+> - Each new version becomes a GitHub release. To also upload it to Cribl's
+>   Dispensary, set the repository variable `PUBLISH_TO_DISPENSARY` to `true`.
+>   This also needs the variable `DISPENSARY_ENDPOINT` and the secret
+>   `PACKS_API_TOKEN`, both from Cribl.
 
 ## About this Pack
 
@@ -21,6 +25,10 @@ Say what the Pack does, who it helps, and which product it collects from.
 1. In Cribl, open **Processing > Packs** and add the Pack.
 2. Open the Pack's **Sources** and turn on the ones you need.
 3. Commit and deploy, then check the events in **Live Data**.
+
+The Pack includes Sources but no Destination. Its events go to your Fleet's
+Routes, so one of those must send them to your Destination. Don't also select
+the Pack as a Pipeline in a Fleet Route: its events would be processed twice.
 
 Cribl can lose the Pack's events while your Destination is down. To keep them,
 turn on a [persistent queue][queue] in the Destination, and set its **Mode** to
@@ -59,12 +67,13 @@ See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
 
 ## Contributing to the Pack
 
-Open an issue or a pull request in this repository.
+Open an issue or a pull request in the [Pack's repository][repository].
 
 ## License
 
-This Pack uses the following license: [Apache 2.0](LICENSE).
+This Pack uses the following license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 [queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
+[repository]: https://github.com/VisiCore/vct-visicore-edge-example-io
 [skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
 [upgrade]: https://docs.cribl.io/edge/packs/#upgrading

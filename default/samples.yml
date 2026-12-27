@@ -1,5 +1,5 @@
 vct_example:
   id: vct_example
   sampleName: vct_example.json
-  description: One example event, captured before any Pipeline.
-  numEvents: 1
+  description: Example events, captured before any Pipeline.
+  numEvents: 20
