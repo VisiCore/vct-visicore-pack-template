@@ -22,6 +22,8 @@ Say what the Pack does, who it helps, and which product it collects from.
 
 ## Deployment
 
+The oldest Cribl version that works is `minLogStreamVersion` in `package.json`.
+
 1. In Cribl, open **Processing > Packs** and add the Pack.
 2. Open the Pack's **Sources** and turn on the ones you need.
 3. Commit and deploy, then check the events in **Live Data**.
