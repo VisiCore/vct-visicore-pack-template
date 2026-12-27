@@ -24,8 +24,7 @@ Say what the Pack does, who it helps, and which product it collects from.
 ## Deployment
 
 1. Turn on the Sources you need.
-2. Route the events to your Destination with the filter
-   `__packsource=='vct-visicore-edge-example-io'`.
+2. Route the events to your Destination by `datatype`.
 
 These variables are optional:
 

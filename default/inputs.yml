@@ -15,5 +15,3 @@ inputs:
     metadata:
       - name: datatype
         value: C.vars.vct_datatype_example
-      - name: __packsource
-        value: "'vct-visicore-edge-example-io'"
