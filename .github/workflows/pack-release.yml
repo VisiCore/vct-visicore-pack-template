@@ -4,6 +4,10 @@ name: Pack release (shared)
 # package.json, and does nothing if that release exists.
 on:
   workflow_call:
+    secrets:
+      PACKS_API_TOKEN:
+        description: Cribl's API token. Only needed for the Dispensary upload.
+        required: false
 
 permissions:
   contents: write
@@ -36,4 +40,18 @@ jobs:
         run: tar -czf "$PACK.crbl" data default package.json README.md LICENSE
 
       - name: Publish the release
-        run: gh release view "$TAG" || gh release create "$TAG" "$PACK.crbl" --target main --generate-notes
+        id: release
+        run: |
+          gh release view "$TAG" && exit 0
+          gh release create "$TAG" "$PACK.crbl" --target main --generate-notes
+          echo "created=true" >> "$GITHUB_OUTPUT"
+
+      # Off until the Pack's repository sets the variable PUBLISH_TO_DISPENSARY to true.
+      - name: Upload the new release to the Cribl Dispensary
+        if: vars.PUBLISH_TO_DISPENSARY == 'true' && steps.release.outputs.created == 'true'
+        env:
+          DISPENSARY_ENDPOINT: ${{ vars.DISPENSARY_ENDPOINT }}
+          PACKS_API_TOKEN: ${{ secrets.PACKS_API_TOKEN }}
+        run: |
+          curl --fail --location "$DISPENSARY_ENDPOINT/$PACK" --form "file=@$PACK.crbl" \
+            --header @- <<< "Authorization: Bearer $PACKS_API_TOKEN"
