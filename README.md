@@ -9,6 +9,8 @@
 > - Write for a Cribl admin: only what is special about this Pack.
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
+> - Write every email address as `First Last <first.last@example.com>`. The
+>   `author` in `package.json` is `First Last - VisiCore Tech`, without one.
 > - Put a heading or text between two tables. Cribl shows them joined otherwise.
 > - Each new version becomes a GitHub release. To also upload it to Cribl's
 >   Dispensary, set the repository variable `PUBLISH_TO_DISPENSARY` to `true`.
@@ -56,8 +58,8 @@ See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
 
 ## Authors
 
-- Your Name - <you@visicoretech.com>
-- VisiCore Tech - <CriblPacks@VisiCoreTech.com>
+- First Last <first.last@example.com>
+- VisiCore Tech <CriblPacks@VisiCoreTech.com>
 
 ## Contributing to the Pack
 
