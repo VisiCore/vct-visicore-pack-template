@@ -12,7 +12,7 @@ functions:
       comment: >-
         Handles example events. Adds the OCSF version without replacing an existing one. Optionally sets the Splunk sourcetype and index. The event in _raw stays as collected. In a long Pipeline, put related Functions in groups and start each group with a Comment.
   - id: eval
-    description: Adds the OCSF version. Remove this and its variable if the Pack adds no OCSF fields.
+    description: Adds the OCSF version. Remove this and its variable if the pack adds no OCSF fields.
     filter: "true"
     disabled: false
     conf:

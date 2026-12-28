@@ -5,8 +5,8 @@
 > rules behind it are in the [VisiCore Cribl pack skill][skill].
 >
 > - Set up your Sources and Collectors by the [norms in Cribl's own
->   Packs][norms].
-> - Write for a Cribl admin: only what is special about this Pack.
+>   packs][norms].
+> - Write for a Cribl admin: only what is special about this pack.
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
 > - Write every email address as `First Last <first.last@example.com>`. The
@@ -21,7 +21,7 @@
 
 ## About this Pack
 
-Say what the Pack does, who it helps, and which product it collects from.
+Say what the pack does, who it helps, and which product it collects from.
 
 | Source | Collects |
 | --- | --- |
@@ -38,7 +38,7 @@ These variables are optional:
 
 | Variable | Default | Used for |
 | --- | --- | --- |
-| `vct_datatype_example` | `example:logs` | The `datatype`, which the Pack's Route follows |
+| `vct_datatype_example` | `example:logs` | The `datatype`, which the pack's Route follows |
 | `vct_enable_splunk_fields` | `false` | Adds `index`, and a `sourcetype` that equals the `datatype` |
 | `vct_index_example` | `main` | The Splunk index |
 
@@ -59,7 +59,7 @@ compare your clones with the originals.
 ### Version 0.1.0 - 2026-12-21
 
 - Initial release
-- One line for each main function of the Pack
+- One line for each main function of the pack
 
 ## Authors
 
@@ -68,11 +68,11 @@ compare your clones with the originals.
 
 ## Contributing to the Pack
 
-Open an issue or a pull request in the [Pack's repository][repository].
+Open an issue or a pull request in the [pack's repository][repository].
 
 ## License
 
-This Pack uses the following license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+This pack uses the following license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 [norms]: https://github.com/VisiCore/vct-cribl-pack-validator/blob/main/skills/cribl/references/pack-norms.md
 [repository]: https://github.com/VisiCore/vct-visicore-edge-example-io

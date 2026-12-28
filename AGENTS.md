@@ -1,6 +1,6 @@
 # Agent instructions
 
-Follow the VisiCore Cribl skills when you change this Pack. Install them once:
+Follow the VisiCore Cribl skills when you change this pack. Install them once:
 
 - Claude Code: `claude plugin marketplace add VisiCore/vct-cribl-pack-validator`, then
   `claude plugin install visicore-cribl@visicore-cribl`

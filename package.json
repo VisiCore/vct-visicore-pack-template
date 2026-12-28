@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "minLogStreamVersion": "4.18.0",
   "author": "First Last - VisiCore Tech",
-  "description": "One or two sentences that say what the Pack does.",
+  "description": "One or two sentences that say what the pack does.",
   "displayName": "VisiCore - Example",
   "tags": {
     "streamtags": ["vct"],
