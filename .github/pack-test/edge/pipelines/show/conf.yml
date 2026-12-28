@@ -1,8 +1,0 @@
-output: default
-functions:
-  - id: eval
-    filter: "true"
-    conf:
-      add:
-        - {name: seen_packsource, value: __packsource}
-        - {name: seen_input, value: __inputId}

@@ -16,10 +16,10 @@
 > - Put a heading or text between two tables. Cribl shows them joined otherwise.
 > - From 1.0.0 on, list under Upgrades the Source fields that a release adds,
 >   changes, or removes, and what to change in each clone.
-> - `.github/workflows/test.yml` tests every sample event. If your Sources run on
->   macOS, set `macs` there to test them too, for example
->   `'["macos-26", "macos-15"]'`. Show the result here with the workflow's
->   [status badge][badge].
+> - `.github/workflows/test.yml` tests every sample event. To also test every
+>   Source on macOS, add `with: runners:` there, for example
+>   `'["ubuntu-latest", "macos-26"]'`. Show the result here with a [status
+>   badge][badge].
 > - Each new version becomes a GitHub release. To also upload it to Cribl's
 >   Dispensary, set the repository variable `PUBLISH_TO_DISPENSARY` to `true`.
 >   This also needs the variable `DISPENSARY_ENDPOINT` and the secret

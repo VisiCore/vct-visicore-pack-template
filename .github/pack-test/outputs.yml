@@ -1,3 +1,4 @@
+# Writes the events of each Source to a folder of its own.
 outputs:
   default:
     type: default
@@ -5,9 +6,7 @@ outputs:
   files:
     type: filesystem
     destPath: /tmp/events
-    stagePath: /tmp/staging
-    partitionExpr: "'all'"
+    stagePath: /tmp/events
+    partitionExpr: __inputId.split(':').pop()
     format: json
     compress: none
-    maxFileIdleTimeSec: 5
-    maxFileOpenTimeSec: 10
