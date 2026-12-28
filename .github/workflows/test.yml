@@ -1,0 +1,13 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: VisiCore/vct-visicore-pack-template/.github/workflows/pack-test.yml@main

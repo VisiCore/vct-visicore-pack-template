@@ -16,6 +16,10 @@
 > - Put a heading or text between two tables. Cribl shows them joined otherwise.
 > - From 1.0.0 on, list under Upgrades the Source fields that a release adds,
 >   changes, or removes, and what to change in each clone.
+> - `.github/workflows/test.yml` tests every sample event. If your Sources run on
+>   macOS, set `macs` there to test them too, for example
+>   `'["macos-26", "macos-15"]'`. Show the result here with the workflow's
+>   [status badge][badge].
 > - Each new version becomes a GitHub release. To also upload it to Cribl's
 >   Dispensary, set the repository variable `PUBLISH_TO_DISPENSARY` to `true`.
 >   This also needs the variable `DISPENSARY_ENDPOINT` and the secret
@@ -77,6 +81,7 @@ Open an issue or a pull request in the [pack's repository][repository].
 
 This pack uses the following license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
+[badge]: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
 [norms]: https://github.com/VisiCore/vct-cribl-pack-validator/blob/main/skills/cribl/references/pack-norms.md
 [repository]: https://github.com/VisiCore/vct-visicore-edge-example-io
 [skill]: https://github.com/VisiCore/vct-cribl-pack-validator/tree/main/skills/visicore-cribl-packs
