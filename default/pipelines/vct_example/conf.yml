@@ -10,9 +10,9 @@ functions:
     disabled: false
     conf:
       comment: >-
-        Handles example events. Optionally adds OCSF fields, and the Splunk sourcetype and index. The event in _raw stays as collected. In a long Pipeline, put related Functions in groups and start each group with a Comment.
+        Handles example events. Optionally adds OCSF fields, and the Splunk sourcetype and index. The event in _raw stays as collected.
   - id: eval
-    description: Adds OCSF fields without overwriting existing values. Off unless vct_enable_ocsf_fields is true. Remove this and its two variables if the pack has no OCSF fields.
+    description: Adds OCSF fields without overwriting existing values. Off unless vct_enable_ocsf_fields is true.
     filter: C.vars.vct_enable_ocsf_fields
     disabled: false
     conf:

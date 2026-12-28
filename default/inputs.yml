@@ -1,4 +1,3 @@
-# Replace the example with your Sources. Ship every Source turned off. The _ tells people to clone it.
 inputs:
   _vct_in_example:
     type: file

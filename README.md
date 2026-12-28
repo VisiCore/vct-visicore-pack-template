@@ -7,6 +7,8 @@
 > - Set up your Sources and Collectors by the [norms in Cribl's own
 >   packs][norms].
 > - Write for a Cribl admin: only what is special about this pack.
+> - In a long Pipeline, put related Functions in groups. Start each group with a
+>   Comment.
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
 > - Write every email address as `First Last <first.last@example.com>`. The
