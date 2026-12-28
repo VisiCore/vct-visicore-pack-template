@@ -3,11 +3,21 @@ _vct_ocsf_metadata_version:
   description: The OCSF version that events follow, written to metadata.version. Leave it as it is.
   type: string
   value: "'1.10.0'"
+_vct_packsource_example:
+  lib: custom
+  description: The __packsource of events from _vct_in_example. Leave it as it is.
+  type: string
+  value: "'vct-visicore-edge-example-io.example'"
 vct_datatype_example:
   lib: custom
   description: The datatype of the example events. Change it to any name you like.
   type: string
   value: "'example:logs'"
+vct_enable_ocsf_fields:
+  lib: custom
+  description: Set to true to add OCSF fields.
+  type: boolean
+  value: "false"
 vct_enable_splunk_fields:
   lib: custom
   description: For Splunk only. Set to true to add sourcetype (copied from datatype) and index.

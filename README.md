@@ -7,6 +7,8 @@
 > - Set up your Sources and Collectors by the [norms in Cribl's own
 >   packs][norms].
 > - Write for a Cribl admin: only what is special about this pack.
+> - In a long Pipeline, put related Functions in groups. Start each group with a
+>   Comment.
 > - In `package.json`, list every `useCase` that applies: `reduction`,
 >   `routing`, `filtering`, `enrichment`, or `aggregation`.
 > - Write every email address as `First Last <first.last@example.com>`. The
@@ -39,6 +41,7 @@ These variables are optional:
 | Variable | Default | Used for |
 | --- | --- | --- |
 | `vct_datatype_example` | `example:logs` | The `datatype`, which the pack's Route follows |
+| `vct_enable_ocsf_fields` | `false` | Adds OCSF fields |
 | `vct_enable_splunk_fields` | `false` | Adds `index`, and a `sourcetype` that equals the `datatype` |
 | `vct_index_example` | `main` | The Splunk index |
 
