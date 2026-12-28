@@ -3,6 +3,11 @@ _vct_ocsf_metadata_version:
   description: The OCSF version that events follow, written to metadata.version. Leave it as it is.
   type: string
   value: "'1.10.0'"
+_vct_packsource_example:
+  lib: custom
+  description: The __packsource of events from _vct_in_example. Leave it as it is.
+  type: string
+  value: "'vct-visicore-edge-example-io.example'"
 vct_datatype_example:
   lib: custom
   description: The datatype of the example events. Change it to any name you like.
