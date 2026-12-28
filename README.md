@@ -12,6 +12,8 @@
 > - Write every email address as `First Last <first.last@example.com>`. The
 >   `author` in `package.json` is `First Last - VisiCore Tech`, without one.
 > - Put a heading or text between two tables. Cribl shows them joined otherwise.
+> - From 1.0.0 on, list under Upgrades the Source fields that a release adds,
+>   changes, or removes, and what to change in each clone.
 > - Each new version becomes a GitHub release. To also upload it to Cribl's
 >   Dispensary, set the repository variable `PUBLISH_TO_DISPENSARY` to `true`.
 >   This also needs the variable `DISPENSARY_ENDPOINT` and the secret
@@ -48,6 +50,9 @@ are replaced with example values.
 ## Upgrades
 
 See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
+
+An upgrade updates the originals, but not your clones. After each upgrade,
+compare your clones with the originals.
 
 ## Release Notes
 
