@@ -35,7 +35,9 @@ rows, failures = [], []
 for name, source in inputs["inputs"].items():
     got = events[f"{pack_id}.{name}"]
     fields = {field["name"]: resolve(field["value"]) for field in source.get("metadata", [])}
-    pipelines = [r["pipeline"] for r in route["routes"] if any(value in resolve(r["filter"]) for value in fields.values())]
+    labels = [fields[label] for label in ("datatype", "__packsource") if label in fields]
+    active = [r for r in route["routes"] if not r.get("disabled")]
+    pipelines = [r["pipeline"] for r in active if any(label in resolve(r["filter"]) for label in labels)]
     problems = set()
     if not got:
         problems.add("no events")
@@ -44,7 +46,7 @@ for name, source in inputs["inputs"].items():
     for event in got:
         if pipelines and pipelines[0] not in event.get("cribl_pipe", []):
             problems.add("wrong Pipeline")
-        if repr(event.get("seen_packsource")) != fields.get("__packsource"):
+        if (event.get("seen_packsource") or "") != fields.get("__packsource", "").strip("'\""):
             problems.add("wrong __packsource")
         if "vct_enable_splunk_fields" in variables:
             if not event.get("index"):
