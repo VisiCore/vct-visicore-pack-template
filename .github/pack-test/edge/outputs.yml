@@ -1,0 +1,13 @@
+outputs:
+  default:
+    type: default
+    defaultId: files
+  files:
+    type: filesystem
+    destPath: /tmp/events
+    stagePath: /tmp/staging
+    partitionExpr: "'all'"
+    format: json
+    compress: none
+    maxFileIdleTimeSec: 5
+    maxFileOpenTimeSec: 10

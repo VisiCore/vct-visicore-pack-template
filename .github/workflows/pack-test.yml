@@ -1,0 +1,119 @@
+name: Pack tests (shared)
+
+# Every VisiCore pack calls this from its own test.yml.
+#
+# Sample events: each file in data/samples goes through the Pipeline with the same name.
+# Real events: Cribl Edge runs on macOS with every Source on, for packs that name their runners.
+#
+# Both use the newest patch of each Cribl release since the pack's minLogStreamVersion.
+on:
+  workflow_call:
+    inputs:
+      macs:
+        description: The macOS runners, as a JSON list. The first one tests every Cribl version, the others the newest.
+        type: string
+        default: "[]"
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Find the Cribl versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      all: ${{ steps.versions.outputs.all }}
+      macs: ${{ steps.versions.outputs.macs }}
+    steps:
+      - name: Check out the pack
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the test files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: VisiCore/vct-visicore-pack-template
+          path: .shared
+          persist-credentials: false
+
+      - name: Find the versions
+        id: versions
+        env:
+          MACS: ${{ inputs.macs }}
+        run: bash .shared/.github/pack-test/versions.sh package.json "$MACS" >> "$GITHUB_OUTPUT"
+
+  samples:
+    name: Sample events, Cribl ${{ matrix.version }}
+    needs: versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.versions.outputs.all) }}
+    steps:
+      - name: Check out the pack
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the test files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: VisiCore/vct-visicore-pack-template
+          path: .shared
+          persist-credentials: false
+
+      - name: Send the sample events through their Pipelines
+        run: bash .shared/.github/pack-test/samples.sh . "${{ matrix.version }}"
+
+  sources:
+    name: Real events, ${{ matrix.os }}, Cribl ${{ matrix.version }}
+    needs: versions
+    if: needs.versions.outputs.macs != '[]'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.versions.outputs.macs) }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Check out the pack
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the test files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: VisiCore/vct-visicore-pack-template
+          path: .shared
+          persist-credentials: false
+
+      - name: Set up what the pack's Sources need
+        if: hashFiles('.github/test/before.sh') != ''
+        run: bash .github/test/before.sh
+
+      - name: Install Cribl Edge with the pack
+        run: bash .shared/.github/pack-test/install.sh . "${{ matrix.version }}"
+
+      - name: Let every Source start
+        run: sleep 60
+
+      - name: Cause events
+        if: hashFiles('.github/test/events.sh') != ''
+        run: bash .github/test/events.sh
+
+      - name: Let the Sources read them
+        run: sleep 60
+
+      - name: Stop Cribl Edge so it writes every event
+        run: sudo /opt/cribl/bin/cribl stop; sleep 3
+
+      - name: Check that every Source delivered
+        run: sudo --preserve-env=GITHUB_STEP_SUMMARY python3 -I .shared/.github/pack-test/sources.py test-pack "${{ matrix.version }}"
