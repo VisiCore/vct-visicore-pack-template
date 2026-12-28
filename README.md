@@ -21,12 +21,13 @@ Say what the Pack does, who it helps, and which product it collects from.
 
 | Source | Collects |
 | --- | --- |
-| `vct_in_example` | New lines from `/var/log/example/*.log` |
+| `_vct_in_example` | New lines from `/var/log/example/*.log` |
 
 ## Deployment
 
-1. Turn on the Sources you need.
-2. Route the events to your Destination by `datatype` or by `__packsource`,
+1. Clone each Source you need. Name the clone without the leading `_`.
+2. Turn on the clone. Leave the original off and unchanged.
+3. Route the events to your Destination by `datatype` or by `__packsource`,
    which is `vct-visicore-edge-example-io.example`.
 
 These variables are optional:
