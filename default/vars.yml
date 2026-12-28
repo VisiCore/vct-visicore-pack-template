@@ -8,6 +8,11 @@ vct_datatype_example:
   description: The datatype of the example events. Change it to any name you like.
   type: string
   value: "'example:logs'"
+vct_enable_ocsf_fields:
+  lib: custom
+  description: Set to true to add OCSF fields.
+  type: boolean
+  value: "false"
 vct_enable_splunk_fields:
   lib: custom
   description: For Splunk only. Set to true to add sourcetype (copied from datatype) and index.

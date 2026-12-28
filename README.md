@@ -39,6 +39,7 @@ These variables are optional:
 | Variable | Default | Used for |
 | --- | --- | --- |
 | `vct_datatype_example` | `example:logs` | The `datatype`, which the pack's Route follows |
+| `vct_enable_ocsf_fields` | `false` | Adds OCSF fields |
 | `vct_enable_splunk_fields` | `false` | Adds `index`, and a `sourcetype` that equals the `datatype` |
 | `vct_index_example` | `main` | The Splunk index |
 
