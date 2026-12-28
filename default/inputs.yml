@@ -1,6 +1,6 @@
-# Replace the example with your Sources. Ship every Source turned off.
+# Replace the example with your Sources. Ship every Source turned off. The _ tells people to clone it.
 inputs:
-  vct_in_example:
+  _vct_in_example:
     type: file
     description: Collects new lines from the example log.
     disabled: true
