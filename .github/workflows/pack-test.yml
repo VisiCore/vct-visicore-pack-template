@@ -1,0 +1,33 @@
+name: Pack tests (shared)
+
+# Every VisiCore pack calls this from its own test.yml.
+on:
+  workflow_call:
+    inputs:
+      runners:
+        description: A JSON list. ubuntu-latest tests the sample events, and macOS runners test every Source.
+        type: string
+        default: '["ubuntu-latest"]'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(inputs.runners) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: VisiCore/vct-visicore-pack-template
+          path: .shared
+          persist-credentials: false
+      - run: bash .shared/.github/pack-test/test.sh
